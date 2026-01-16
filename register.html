@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — B1G Iloilo</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container container">
+      <a href="index.html" class="navbar-brand">B1G Iloilo</a>
+
+      <div class="navbar-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+      </div>
+
+      <a href="register.html" class="btn btn-danger">JOIN A DGROUP!</a>
+    </div>
+  </nav>
+
+  <!-- REGISTRATION FORM -->
+  <main class="container my-5">
+    <h2 class="mb-4">DGroup Registration</h2>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="alert alert-success d-none" role="alert">
+      Registration complete! Thank you for signing up.
+    </div>
+
+    <!-- Available DGroups -->
+    <section class="mb-4">
+      <h4>Ladies DGroup - Face to Face</h4>
+      <ul>
+        <li>Friday, 5:30pm</li>
+        <li>Friday, 6:00pm</li>
+        <li>Saturday, 1:00pm</li>
+        <li>Saturday, 4:00pm (2 slots)</li>
+        <li>Sunday, 2:00pm</li>
+        <li>Sunday, 4:00pm</li>
+      </ul>
+
+      <h4>Online Ladies DGroup</h4>
+      <ul>
+        <li>Monday, 7:30pm</li>
+        <li>Tuesday, 8:00pm</li>
+        <li>Wednesday, 7:00pm</li>
+        <li>Wednesday, 8:00pm</li>
+        <li>Thursday, 7:00pm</li>
+      </ul>
+
+      <h4>Men's DGroup - Face to Face</h4>
+      <ul>
+        <li>Friday, 7:00pm</li>
+        <li>Saturday, 4:00pm</li>
+        <li>Sunday, 3:00pm</li>
+      </ul>
+
+      <h4>Online Men's DGroup</h4>
+      <ul>
+        <li>Thursday, 7:00pm</li>
+        <li>Saturday, 7:00pm</li>
+      </ul>
+    </section>
+
+    <!-- Registration Form -->
+    <form id="registrationForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="contact" class="form-label">Contact Number</label>
+        <input type="tel" class="form-control" id="contact" name="contact" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="schedule" class="form-label">Available Schedule (Select Day & Time)</label>
+        <select class="form-select" id="schedule" name="schedule" required>
+          <option value="">-- Select Schedule --</option>
+          <!-- Ladies DGroup -->
+          <optgroup label="Ladies DGroup - Face to Face">
+            <option>Friday, 5:30pm</option>
+            <option>Friday, 6:00pm</option>
+            <option>Saturday, 1:00pm</option>
+            <option>Saturday, 4:00pm (2 slots)</option>
+            <option>Sunday, 2:00pm</option>
+            <option>Sunday, 4:00pm</option>
+          </optgroup>
+
+          <optgroup label="Online Ladies DGroup">
+            <option>Monday, 7:30pm</option>
+            <option>Tuesday, 8:00pm</option>
+            <option>Wednesday, 7:00pm</option>
+            <option>Wednesday, 8:00pm</option>
+            <option>Thursday, 7:00pm</option>
+          </optgroup>
+
+          <!-- Men's DGroup -->
+          <optgroup label="Men's DGroup - Face to Face">
+            <option>Friday, 7:00pm</option>
+            <option>Saturday, 4:00pm</option>
+            <option>Sunday, 3:00pm</option>
+          </optgroup>
+
+          <optgroup label="Online Men's DGroup">
+            <option>Thursday, 7:00pm</option>
+            <option>Saturday, 7:00pm</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-danger">SIGN UP</button>
+    </form>
+  </main>
+
+  <footer class="b1g-bg-black text-white py-3">
+    <div class="container text-center">
+      <small>© <span id="year3"></span> B1G Iloilo</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year3').textContent = new Date().getFullYear();
+
+    // FORM HANDLING
+    const form = document.getElementById('registrationForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // Prevent page reload
+
+      // Collect form data
+      const registrationData = {
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        contact: document.getElementById('contact').value,
+        schedule: document.getElementById('schedule').value
+      };
+
+      // Save to localStorage (optional)
+      let registrations = JSON.parse(localStorage.getItem('registrations')) || [];
+      registrations.push(registrationData);
+      localStorage.setItem('registrations', JSON.stringify(registrations));
+
+      // Show success message
+      successMessage.classList.remove('d-none');
+
+      // Clear form fields
+      form.reset();
+    });
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

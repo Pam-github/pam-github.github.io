@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B1G Iloilo — Home</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-container container">
+      <!-- Brand -->
+      <a href="index.html" class="navbar-brand">B1G Iloilo</a>
+
+      <!-- Navigation Links -->
+      <div class="navbar-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="gallery.html" class="nav-link">Gall</a>
+      </div>
+
+      <!-- Call-to-action -->
+      <a href="register.html" class="btn btn-danger">JOIN A DGROUP!</a>
+    </div>
+  </nav>
+  
+  <!-- HERO -->
+  <header class="hero text-white d-flex align-items-center">
+    <div class="container text-center">
+      <h1 class="display-5 fw-bold">B1G Iloilo — Be One With God</h1>
+      <p class="lead">A safe, faith-filled community for singles who want to grow in Christ, build friendships, and join a DGroup.</p>
+      <a href="login.html" class="btn btn-danger btn-lg me-2">B1G Account!</a>
+      <a href="events.html" class="btn btn-outline-light btn-lg">See Events</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container my-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Who We Are</h5>
+            <p class="card-text">B1G means Be One with God. We are a community of singles (not-yet-married people) who gather to know more about Jesus and His purpose for our lives.
+
+            </p>
+            <a href="about.html" class="card-link">Learn more</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Upcoming Events</h5>
+            <p class="card-text">B1G singles monthly fellowship and volunteers year-end gathering. See the Events page for details and sign-ups.</p>
+            <a href="events.html" class="card-link">View events</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick features -->
+    <section class="mt-5">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <h3 class="fw-bold">Grow</h3>
+          <p>Bible study, discipleship, mentoring.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <h3 class="fw-bold">Connect</h3>
+          <p>Make friends through DGroups and events.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <h3 class="fw-bold">Serve</h3>
+          <p>Join outreach initiatives and service projects.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="b1g-bg-black text-white py-3">
+    <div class="container text-center">
+      <small>© <span id="year"></span> B1G Iloilo • <a href="contact.html" class="text-white">Contact Us</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

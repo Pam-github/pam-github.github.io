@@ -1,0 +1,124 @@
+:root {
+  --b1g-red: #d32f2f;
+  --b1g-black: #111;
+  --b1g-white: #fff;
+}
+
+/* BODY */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: var(--b1g-black);
+  padding: 10px 20px;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* brand left, links center, CTA right */
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* BRAND */
+.navbar-brand {
+  color: var(--b1g-white);
+  font-weight: bold;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* NAV LINKS */
+.navbar-links {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex: 1;
+}
+
+.navbar-links .nav-link {
+  color: var(--b1g-white) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.navbar-links .nav-link:hover {
+  color: var(--b1g-red);
+}
+
+/* BUTTONS */
+.btn-danger {
+  background-color: var(--b1g-red) !important;
+  color: var(--b1g-white) !important;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b12020;
+}
+
+.btn-outline-light {
+  color: var(--b1g-white) !important;
+  border-color: var(--b1g-white) !important;
+}
+
+.btn-outline-light:hover {
+  background-color: var(--b1g-white) !important;
+  color: var(--b1g-red) !important;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background-color: var(--b1g-red);
+  color: var(--b1g-white);
+}
+
+/* FOOTER */
+footer {
+  border-top: 4px solid var(--b1g-red);
+  padding: 15px 0;
+  text-align: center;
+  color: var(--b1g-white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar-links {
+    margin: 10px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .btn-danger {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 40px 10px;
+  }
+}
+
+.b1g-bg-black {
+  background-color: #000;
+}
